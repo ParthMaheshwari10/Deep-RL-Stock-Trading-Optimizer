@@ -1,0 +1,47 @@
+data:
+  ticker: RELIANCE.NS
+  start_date: "2020-01-01"
+  end_date:
+  train_ratio: 0.70
+  validation_ratio: 0.15
+  fallback_tickers:
+    - NIFTYBEES.NS
+    - ^NSEI
+    - ^NSEBANK
+    - TCS.NS
+    - INFY.NS
+
+environment:
+  initial_balance: 100000
+  window_size: 20
+  transaction_cost: 0.001
+  slippage: 0.0005
+  max_drawdown_stop: 0.45
+  include_portfolio_state: true
+  trade_penalty: 0.02
+  invalid_action_penalty: 0.05
+
+training:
+  total_timesteps: 150000
+  learning_rate: 0.0005
+  buffer_size: 50000
+  learning_starts: 10000
+  batch_size: 64
+  gamma: 0.99
+  exploration_fraction: 0.30
+  exploration_final_eps: 0.02
+  target_update_interval: 1000
+  seed: 42
+  model_dir: models
+  verbose: 1
+
+reports:
+  output_dir: reports
+
+walk_forward:
+  train_size: 252
+  validation_size: 63
+  test_size: 63
+  step_size: 63
+  max_folds: 5
+  include_dqn: false
